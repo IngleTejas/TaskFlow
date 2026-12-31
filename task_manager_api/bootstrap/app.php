@@ -13,6 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Trust Vercel edge proxy headers (HTTPS, X-Forwarded-For, etc.)
+        $middleware->trustProxies(at: '*');
+
         // Allow all origins for API routes (dev mode — restrict in production)
         $middleware->api(prepend: [
             \Illuminate\Http\Middleware\HandleCors::class,

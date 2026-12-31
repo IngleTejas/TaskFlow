@@ -29,3 +29,9 @@ task_manager_app/windows/flutter/ephemeral/
 task_manager_app/linux/flutter/ephemeral/
 task_manager_app/.pub-cache/
 task_manager_app/.pub/
+
+
+.vercel
+.env*
+!*.env.example
+!task_manager_api/.env.example

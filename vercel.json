@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "task_manager_app",
+      "buildCommand": "bash vercel-build.sh",
+      "outputDirectory": "build/web",
+      "rewrites": [
+        { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+      ]
+    },
+    "backend": {
+      "runtime": "container",
+      "root": "task_manager_api",
+      "entrypoint": "Dockerfile"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}
